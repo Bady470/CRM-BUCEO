@@ -1,0 +1,4 @@
+/* Styles for Pagos views */
+.table td { vertical-align: middle; }
+.badge-pending { background: #ffd166; }
+.card .card-header h5 { font-weight: 700; }

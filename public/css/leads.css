@@ -1,0 +1,5 @@
+/* Styles for Leads views */
+.page-header { margin-bottom: 1rem; }
+.card .card-header h5 { font-weight: 700; }
+/* small adjustments */
+.table td strong { color: #0b5ed7; }

@@ -1,0 +1,4 @@
+/* Styles for Documentos views */
+.table td { vertical-align: middle; }
+.badge-doc { font-weight: 700; }
+.card .card-header h5 { font-weight: 700; }

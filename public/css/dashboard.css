@@ -1,0 +1,264 @@
+﻿/* Dashboard view styles (moved from dashboard.blade.php) */
+
+/* ── Base ─────────────────────────────────────────────── */
+body {
+    background: linear-gradient(180deg, #07111f 0%, #081823 45%, #0c1e30 100%);
+    color: #e0f0ff;
+    font-family: 'Inter', sans-serif;
+}
+
+.dash-header {
+    padding: 1.75rem 0 1.25rem;
+    border-bottom: 1px solid rgba(0, 180, 216, 0.18);
+    margin-bottom: 2rem;
+}
+.dash-header h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f1fbff;
+    margin: 0;
+}
+.dash-header .dash-subtitle {
+    font-size: 0.82rem;
+    color: #79c9e6;
+    margin-top: 0.45rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.kpi-card {
+    background: linear-gradient(160deg, rgba(12,30,48,0.95), rgba(18,40,64,0.95));
+    border: 1px solid rgba(0, 180, 216, 0.14);
+    border-top: 3px solid;
+    border-radius: 18px;
+    padding: 1.6rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    min-height: 180px;
+}
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+}
+.kpi-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    opacity: 0.12;
+    background: currentColor;
+}
+.kpi-primary   { border-top-color: #00b4d8; color: #00b4d8; }
+.kpi-success   { border-top-color: #2ec4b6; color: #2ec4b6; }
+.kpi-danger    { border-top-color: #ff6b35; color: #ff6b35; }
+.kpi-info      { border-top-color: #90e0ef; color: #90e0ef; }
+.kpi-warning   { border-top-color: #ffd166; color: #ffd166; }
+
+.kpi-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(183, 229, 255, 0.8);
+    margin-bottom: 0.75rem;
+}
+.kpi-value {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.05;
+    color: #f4fcff;
+    letter-spacing: -0.04em;
+}
+.kpi-icon {
+    position: absolute;
+    right: 1.3rem;
+    bottom: 1.3rem;
+    font-size: 2.2rem;
+    opacity: 0.16;
+}
+
+.dash-card {
+    background: rgba(10, 25, 43, 0.95);
+    border: 1px solid rgba(0, 180, 216, 0.12);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.015);
+}
+.dash-card-header {
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid rgba(0, 180, 216, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.dash-card-header h5 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #a4d8ed;
+    margin: 0;
+}
+.dash-card-body {
+    padding: 1.4rem 1.5rem;
+}
+.dash-card-body.table-body {
+    padding: 0;
+}
+
+.dist-table td {
+    padding: 0.45rem 0;
+    border: none;
+    font-size: 0.88rem;
+    color: #d1e8f5;
+}
+.dist-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.dist-bar-track {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border-radius: 999px;
+    height: 7px;
+    overflow: hidden;
+}
+.dist-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+.dist-count {
+    font-weight: 700;
+    color: #d9f4ff;
+    min-width: 2.4rem;
+    text-align: right;
+    font-size: 0.86rem;
+}
+.dist-pct {
+    min-width: 3rem;
+    text-align: right;
+    color: #7ec9e3;
+    font-size: 0.78rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.3em 0.75em;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.dash-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: transparent;
+}
+.dash-table thead th {
+    padding: 0.85rem 1.1rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #7bc8e3;
+    border-bottom: 1px solid rgba(0, 180, 216, 0.12);
+    background: rgba(255,255,255,0.03);
+    font-weight: 700;
+}
+.dash-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.18s ease;
+}
+.dash-table tbody tr:last-child { border-bottom: none; }
+.dash-table tbody tr:hover { background: rgba(0,180,216,0.08); }
+.dash-table td {
+    padding: 0.95rem 1.1rem;
+    color: #c7e7f7;
+    vertical-align: middle;
+}
+
+.cupos-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(0,180,216,0.12);
+    border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 999px;
+    padding: 0.32em 0.85em;
+    font-size: 0.82rem;
+    color: #b3ecff;
+    font-weight: 700;
+}
+
+.badge-pending {
+    background: rgba(255,209,102,0.16);
+    color: #ffd166;
+    border: 1px solid rgba(255,209,102,0.26);
+}
+
+.btn-ocean {
+    background: rgba(0,180,216,0.14);
+    border: 1px solid rgba(0,180,216,0.26);
+    color: #9be9ff;
+    border-radius: 12px;
+    padding: 0.55rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+.btn-ocean:hover {
+    background: rgba(0,180,216,0.28);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+.btn-ocean-warning {
+    background: rgba(255,209,102,0.14);
+    border: 1px solid rgba(255,209,102,0.3);
+    color: #ffd869;
+}
+.btn-ocean-warning:hover {
+    background: rgba(255,209,102,0.24);
+    color: #fff1b1;
+}
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #9fe8ff;
+}
+.btn-icon:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.6rem 1rem;
+    color: #a7d7f8;
+    font-size: 0.95rem;
+}
+.empty-state i {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+    opacity: 0.35;
+}
+
+.section-gap { margin-top: 1.75rem; }
+.dash-card-header .btn-ocean { margin-left: auto; }
