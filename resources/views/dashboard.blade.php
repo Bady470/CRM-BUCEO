@@ -10,8 +10,10 @@
 
 {{-- ── Header ──────────────────────────────────────────────── --}}
 <div class="dash-header">
-    <h2><i class="fas fa-water me-2" style="color:#00b4d8;"></i>Dashboard</h2>
-    <p class="dash-subtitle">CRM Buceo &mdash; visión general de operaciones</p>
+    <div>
+        <h2><i class="fas fa-water me-2" style="color:#00b4d8;"></i>Dashboard</h2>
+        <p class="dash-subtitle">CRM Buceo — visión general de operaciones</p>
+    </div>
 </div>
 
 {{-- ── KPI Row 1 ────────────────────────────────────────────── --}}
@@ -216,3 +218,4 @@
 </div>
 
 @endsection
+
