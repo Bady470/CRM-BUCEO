@@ -18,6 +18,9 @@
 </div>
 
 <div class="row">
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/viajes.css') }}">
+@endpush
     <div class="col-md-6">
         <div class="card">
             <div class="card-header">

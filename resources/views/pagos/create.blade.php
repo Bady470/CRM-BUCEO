@@ -2,6 +2,10 @@
 
 @section('title', 'Registrar Pago - CRM Buceo')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/pagos.css') }}">
+@endpush
+
 @section('content')
 <div class="row mb-4">
     <div class="col-md-12">

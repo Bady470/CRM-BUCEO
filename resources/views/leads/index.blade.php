@@ -2,6 +2,10 @@
 
 @section('title', 'Leads - CRM Buceo')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/leads.css') }}">
+@endpush
+
 @section('content')
 <div class="row mb-4">
     <div class="col-md-8">

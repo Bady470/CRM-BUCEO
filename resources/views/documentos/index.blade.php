@@ -2,6 +2,10 @@
 
 @section('title', 'Documentos - CRM Buceo')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/documentos.css') }}">
+@endpush
+
 @section('content')
 <div class="row mb-4">
     <div class="col-md-8">
