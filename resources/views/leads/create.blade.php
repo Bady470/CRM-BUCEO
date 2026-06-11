@@ -7,72 +7,85 @@
 @endpush
 
 @section('content')
-<div class="row mb-4">
-    <div class="col-md-12">
-        <h2><i class="fas fa-user-plus"></i> Crear Nuevo Lead</h2>
+<div class="leads-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2><i class="fas fa-user-plus me-2"></i> Crear Nuevo Lead</h2>
+        </div>
+        <div>
+            <a href="{{ route('leads.index') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Volver
+            </a>
+        </div>
     </div>
 </div>
 
 <div class="row">
     <div class="col-md-8">
-        <div class="card">
+        <div class="leads-form-card">
             <div class="card-body">
                 <form action="{{ route('leads.store') }}" method="POST">
                     @csrf
-                    
+
                     <div class="row">
-                        <div class="col-md-12 mb-3">
+                        <div class="col-md-12 mb-3 input-group-icon">
                             <label for="nombre_completo" class="form-label">Nombre Completo *</label>
-                            <input type="text" class="form-control @error('nombre_completo') is-invalid @enderror" 
-                                   id="nombre_completo" name="nombre_completo" value="{{ old('nombre_completo') }}" required>
+                            <i class="fas fa-user"></i>
+                            <input type="text" class="form-control @error('nombre_completo') is-invalid @enderror"
+                                   id="nombre_completo" name="nombre_completo" value="{{ old('nombre_completo') }}" placeholder="Ej: Juan Pérez" required>
                             @error('nombre_completo')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
-                    
+
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3 input-group-icon">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control @error('email') is-invalid @enderror" 
-                                   id="email" name="email" value="{{ old('email') }}">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror"
+                                   id="email" name="email" value="{{ old('email') }}" placeholder="correo@ejemplo.com">
                             @error('email')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3 input-group-icon">
                             <label for="telefono" class="form-label">Teléfono/WhatsApp</label>
-                            <input type="text" class="form-control @error('telefono') is-invalid @enderror" 
-                                   id="telefono" name="telefono" value="{{ old('telefono') }}">
+                            <i class="fas fa-phone"></i>
+                            <input type="text" class="form-control @error('telefono') is-invalid @enderror"
+                                   id="telefono" name="telefono" value="{{ old('telefono') }}" placeholder="+57 300 000 0000">
                             @error('telefono')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
-                    
+
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3 input-group-icon">
                             <label for="fecha_nacimiento" class="form-label">Fecha de Nacimiento</label>
-                            <input type="date" class="form-control @error('fecha_nacimiento') is-invalid @enderror" 
+                            <i class="fas fa-cake-candles"></i>
+                            <input type="date" class="form-control @error('fecha_nacimiento') is-invalid @enderror"
                                    id="fecha_nacimiento" name="fecha_nacimiento" value="{{ old('fecha_nacimiento') }}">
                             @error('fecha_nacimiento')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3 input-group-icon">
                             <label for="ciudad" class="form-label">Ciudad</label>
-                            <input type="text" class="form-control @error('ciudad') is-invalid @enderror" 
-                                   id="ciudad" name="ciudad" value="{{ old('ciudad') }}">
+                            <i class="fas fa-city"></i>
+                            <input type="text" class="form-control @error('ciudad') is-invalid @enderror"
+                                   id="ciudad" name="ciudad" value="{{ old('ciudad') }}" placeholder="Ciudad de residencia">
                             @error('ciudad')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
                     </div>
-                    
+
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3 input-group-icon">
                             <label for="nivel_buceo" class="form-label">Nivel de Buceo</label>
-                            <select class="form-select @error('nivel_buceo') is-invalid @enderror" 
+                            <i class="fas fa-water"></i>
+                            <select class="form-select @error('nivel_buceo') is-invalid @enderror"
                                     id="nivel_buceo" name="nivel_buceo">
                                 <option value="">Seleccionar...</option>
                                 <option value="OW" {{ old('nivel_buceo') == 'OW' ? 'selected' : '' }}>Open Water (OW)</option>
@@ -86,9 +99,10 @@
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3 input-group-icon">
                             <label for="certificadora" class="form-label">Certificadora</label>
-                            <select class="form-select @error('certificadora') is-invalid @enderror" 
+                            <i class="fas fa-certificate"></i>
+                            <select class="form-select @error('certificadora') is-invalid @enderror"
                                     id="certificadora" name="certificadora">
                                 <option value="">Seleccionar...</option>
                                 <option value="PADI" {{ old('certificadora') == 'PADI' ? 'selected' : '' }}>PADI</option>
@@ -102,19 +116,21 @@
                             @enderror
                         </div>
                     </div>
-                    
+
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6 mb-3 input-group-icon">
                             <label for="num_inmersiones" class="form-label">Número de Inmersiones</label>
-                            <input type="number" class="form-control @error('num_inmersiones') is-invalid @enderror" 
+                            <i class="fas fa-dice-d6"></i>
+                            <input type="number" class="form-control @error('num_inmersiones') is-invalid @enderror"
                                    id="num_inmersiones" name="num_inmersiones" value="{{ old('num_inmersiones', 0) }}" min="0">
                             @error('num_inmersiones')
                                 <span class="invalid-feedback">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="tipo_habitacion" class="form-label">Tipo de Habitación Preferida</label>
-                            <select class="form-select @error('tipo_habitacion') is-invalid @enderror" 
+                        <div class="col-md-6 mb-3 input-group-icon">
+                            <label for="tipo_habitacion" class="form-label">Tipo de Habitación</label>
+                            <i class="fas fa-bed"></i>
+                            <select class="form-select @error('tipo_habitacion') is-invalid @enderror"
                                     id="tipo_habitacion" name="tipo_habitacion">
                                 <option value="">Seleccionar...</option>
                                 <option value="Sencilla" {{ old('tipo_habitacion') == 'Sencilla' ? 'selected' : '' }}>Sencilla</option>
@@ -126,61 +142,84 @@
                             @enderror
                         </div>
                     </div>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
                             <div class="form-check">
-                                <input type="checkbox" class="form-check-input" id="equipo_propio" name="equipo_propio" 
+                                <input type="checkbox" class="form-check-input" id="equipo_propio" name="equipo_propio"
                                        value="1" {{ old('equipo_propio') ? 'checked' : '' }}>
                                 <label class="form-check-label" for="equipo_propio">
-                                    Tiene equipo propio
+                                    <i class="fas fa-check me-1" style="color:#00b4d8;font-size:0.7rem;"></i> Tiene equipo propio
                                 </label>
                             </div>
                         </div>
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6">
                             <div class="form-check">
-                                <input type="checkbox" class="form-check-input" id="tiene_acompanante" name="tiene_acompanante" 
+                                <input type="checkbox" class="form-check-input" id="tiene_acompanante" name="tiene_acompanante"
                                        value="1" {{ old('tiene_acompanante') ? 'checked' : '' }}>
                                 <label class="form-check-label" for="tiene_acompanante">
-                                    Tiene acompañante
+                                    <i class="fas fa-user-friends me-1" style="color:#00b4d8;font-size:0.7rem;"></i> Tiene acompañante
                                 </label>
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <label for="estado_crm" class="form-label">Estado CRM</label>
-                        <select class="form-select @error('estado_crm') is-invalid @enderror" 
-                                id="estado_crm" name="estado_crm">
-                            <option value="Tibio" {{ old('estado_crm', 'Tibio') == 'Tibio' ? 'selected' : '' }}>Tibio</option>
-                            <option value="Inscrito" {{ old('estado_crm') == 'Inscrito' ? 'selected' : '' }}>Inscrito</option>
-                            <option value="Caliente" {{ old('estado_crm') == 'Caliente' ? 'selected' : '' }}>Caliente</option>
-                            <option value="Frío" {{ old('estado_crm') == 'Frío' ? 'selected' : '' }}>Frío</option>
-                            <option value="Descartado" {{ old('estado_crm') == 'Descartado' ? 'selected' : '' }}>Descartado</option>
-                        </select>
-                        @error('estado_crm')
-                            <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3 input-group-icon">
+                            <label for="estado_crm" class="form-label">Estado CRM</label>
+                            <i class="fas fa-tag"></i>
+                            <select class="form-select @error('estado_crm') is-invalid @enderror"
+                                    id="estado_crm" name="estado_crm">
+                                <option value="Tibio" {{ old('estado_crm', 'Tibio') == 'Tibio' ? 'selected' : '' }}>Tibio</option>
+                                <option value="Inscrito" {{ old('estado_crm') == 'Inscrito' ? 'selected' : '' }}>Inscrito</option>
+                                <option value="Caliente" {{ old('estado_crm') == 'Caliente' ? 'selected' : '' }}>Caliente</option>
+                                <option value="Frío" {{ old('estado_crm') == 'Frío' ? 'selected' : '' }}>Frío</option>
+                                <option value="Descartado" {{ old('estado_crm') == 'Descartado' ? 'selected' : '' }}>Descartado</option>
+                            </select>
+                            @error('estado_crm')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                            @enderror
+                        </div>
                     </div>
-                    
+
                     <div class="mb-3">
                         <label for="notas" class="form-label">Notas</label>
-                        <textarea class="form-control @error('notas') is-invalid @enderror" 
-                                  id="notas" name="notas" rows="4">{{ old('notas') }}</textarea>
+                        <textarea class="form-control @error('notas') is-invalid @enderror"
+                                  id="notas" name="notas" rows="4" placeholder="Información adicional relevante...">{{ old('notas') }}</textarea>
                         @error('notas')
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                    
-                    <div class="d-flex gap-2">
+
+                    <div class="d-flex gap-2 mt-4">
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i> Guardar Lead
+                            <i class="fas fa-save me-1"></i> Guardar Lead
                         </button>
-                        <a href="{{ route('leads.index') }}" class="btn btn-secondary">
-                            <i class="fas fa-times"></i> Cancelar
+                        <a href="{{ route('leads.index') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-1"></i> Cancelar
                         </a>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="leads-sidebar-card">
+            <h6><i class="fas fa-lightbulb me-1" style="color:#00b4d8;"></i> Consejos</h6>
+            <ul>
+                <li>Completa todos los campos para tener un perfil completo del cliente.</li>
+                <li>El nivel de buceo ayuda a asignar viajes adecuados.</li>
+                <li>Registra el número de inmersiones para tracking de experiencia.</li>
+                <li>Usa las notas para información contextual importante.</li>
+            </ul>
+            <hr>
+            <div>
+                <label class="form-label" style="font-size:0.78rem; font-weight:600; color:#2c4a6a; text-transform:uppercase; letter-spacing:0.06em;">Recordatorio</label>
+                <p style="font-size:0.82rem; color:#5a7d9a; margin:0;">
+                    <i class="fas fa-info-circle me-1" style="color:#00b4d8;"></i>
+                    Los campos marcados con * son obligatorios.
+                </p>
             </div>
         </div>
     </div>
