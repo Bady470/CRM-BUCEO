@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use App\Console\Commands\CheckMissingDocuments;
+use App\Console\Commands\CheckOverduePayments;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Schedule::command('crm:check-overdue-payments')->dailyAt('08:00');
+Schedule::command('crm:check-missing-documents')->dailyAt('08:30');
