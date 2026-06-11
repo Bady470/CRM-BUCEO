@@ -63,9 +63,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Leads
+    Route::prefix('leads')->name('leads.')->group(function () {
+        Route::get('kanban', [LeadsController::class, 'kanban'])->name('kanban');
+        Route::post('kanban-update', [LeadsController::class, 'kanbanUpdate'])->name('kanban.update');
+    });
     Route::resource('leads', LeadsController::class);
 
     // Viajes
+    Route::prefix('viajes')->name('viajes.')->group(function () {
+        Route::get('calendar', [ViagesController::class, 'calendar'])->name('calendar');
+        Route::get('calendar-data', [ViagesController::class, 'calendarData'])->name('calendar.data');
+    });
     Route::resource('viajes', ViagesController::class);
 
     // Pagos
@@ -73,4 +81,20 @@ Route::middleware('auth')->group(function () {
 
     // Documentos
     Route::resource('documentos', DocumentosController::class);
+
+    // Notificaciones
+    Route::prefix('notifications')->name('notifications.')->group(function () {
+        Route::get('/', function () {
+            return view('notifications.index');
+        })->name('index');
+        Route::post('/{id}/read', function ($id) {
+            $notification = Auth::user()->notifications()->findOrFail($id);
+            $notification->markAsRead();
+            return response()->json(['success' => true]);
+        })->name('read');
+        Route::post('/read-all', function () {
+            Auth::user()->unreadNotifications->markAsRead();
+            return response()->json(['success' => true]);
+        })->name('readAll');
+    });
 });

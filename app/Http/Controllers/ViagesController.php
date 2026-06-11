@@ -4,29 +4,59 @@ namespace App\Http\Controllers;
 
 use App\Models\Viajes;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ViagesController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $viajes = Viajes::paginate(15);
         return view('viajes.index', compact('viajes'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    public function calendar()
+    {
+        return view('viajes.calendar');
+    }
+
+    public function calendarData()
+    {
+        $viajes = Viajes::with('pagos')->get();
+
+        $events = $viajes->map(function ($viaje) {
+            $ocupacion = $viaje->cupos_totales - $viaje->cupos_disponibles;
+            $pct = $viaje->cupos_totales > 0 ? round(($ocupacion / $viaje->cupos_totales) * 100) : 0;
+
+            $colors = [
+                'Planificado' => '#3b82f6',
+                'Activo' => '#10b981',
+                'Completado' => '#6b7280',
+                'Cancelado' => '#ef4444',
+            ];
+
+            return [
+                'title' => $viaje->destino . " ({$ocupacion}/{$viaje->cupos_totales})",
+                'start' => $viaje->fecha_inicio->format('Y-m-d'),
+                'end' => $viaje->fecha_fin->copy()->addDay()->format('Y-m-d'),
+                'color' => $colors[$viaje->estado] ?? '#3b82f6',
+                'url' => route('viajes.show', $viaje),
+                'extendedProps' => [
+                    'destino' => $viaje->destino,
+                    'estado' => $viaje->estado,
+                    'ocupacion' => $pct . '%',
+                    'recaudado' => '$' . number_format($viaje->total_recaudado, 2),
+                ],
+            ];
+        });
+
+        return response()->json($events);
+    }
+
     public function create()
     {
         return view('viajes.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -48,26 +78,17 @@ class ViagesController extends Controller
         return redirect()->route('viajes.index')->with('success', 'Viaje creado exitosamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Viajes $viaje)
     {
         $viaje->load('pagos.lead', 'documentos');
         return view('viajes.show', compact('viaje'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Viajes $viaje)
     {
         return view('viajes.edit', compact('viaje'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Viajes $viaje)
     {
         $validated = $request->validate([
@@ -88,9 +109,6 @@ class ViagesController extends Controller
         return redirect()->route('viajes.show', $viaje)->with('success', 'Viaje actualizado exitosamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Viajes $viaje)
     {
         $viaje->delete();

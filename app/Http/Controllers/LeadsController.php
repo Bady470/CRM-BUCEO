@@ -3,30 +3,54 @@
 namespace App\Http\Controllers;
 
 use App\Models\Leads;
+use App\Models\User;
+use App\Notifications\LeadEstadoCambiado;
 use Illuminate\Http\Request;
 
 class LeadsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $leads = Leads::paginate(15);
         return view('leads.index', compact('leads'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    public function kanban()
+    {
+        $leads = Leads::all();
+        $estados = ['Inscrito', 'Caliente', 'Tibio', 'Frío', 'Descartado'];
+        $columnas = [];
+        foreach ($estados as $estado) {
+            $columnas[$estado] = $leads->where('estado_crm', $estado);
+        }
+        return view('leads.kanban', compact('columnas', 'estados'));
+    }
+
+    public function kanbanUpdate(Request $request)
+    {
+        $request->validate([
+            'lead_id' => 'required|exists:leads,id',
+            'estado_crm' => 'required|in:Inscrito,Caliente,Tibio,Frío,Descartado',
+        ]);
+
+        $lead = Leads::findOrFail($request->lead_id);
+        $estadoAnterior = $lead->estado_crm;
+        $lead->update(['estado_crm' => $request->estado_crm]);
+
+        if ($estadoAnterior !== $request->estado_crm) {
+            foreach (User::all() as $user) {
+                $user->notify(new LeadEstadoCambiado($lead, $estadoAnterior, $request->estado_crm));
+            }
+        }
+
+        return response()->json(['success' => true]);
+    }
+
     public function create()
     {
         return view('leads.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -50,25 +74,16 @@ class LeadsController extends Controller
         return redirect()->route('leads.index')->with('success', 'Lead creado exitosamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Leads $lead)
     {
         return view('leads.show', compact('lead'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Leads $lead)
     {
         return view('leads.edit', compact('lead'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Leads $lead)
     {
         $validated = $request->validate([
@@ -87,14 +102,18 @@ class LeadsController extends Controller
             'notas' => 'nullable|string',
         ]);
 
+        $estadoAnterior = $lead->estado_crm;
         $lead->update($validated);
+
+        if ($estadoAnterior !== $validated['estado_crm']) {
+            foreach (User::all() as $user) {
+                $user->notify(new LeadEstadoCambiado($lead, $estadoAnterior, $validated['estado_crm']));
+            }
+        }
 
         return redirect()->route('leads.show', $lead)->with('success', 'Lead actualizado exitosamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Leads $lead)
     {
         $lead->delete();

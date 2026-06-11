@@ -168,6 +168,22 @@
             text-align: center;
         }
 
+        /* ── Notifications Badge ─────────────────────────── */
+        .notif-badge {
+            position:absolute; top:-4px; right:-4px;
+            background:#dc2626; color:#fff; font-size:0.6rem;
+            font-weight:700; width:18px; height:18px;
+            border-radius:50%; display:flex;
+            align-items:center; justify-content:center;
+        }
+        .notif-dropdown { width:360px; max-height:400px; overflow-y:auto; }
+        .notif-dropdown .dropdown-item { white-space:normal; padding:0.75rem 1rem; }
+        .notif-dropdown .dropdown-item.unread { background:rgba(0,180,216,0.05); }
+        body.dark-mode .notif-dropdown { background:#111827; border-color:rgba(148,163,184,0.16); }
+        body.dark-mode .notif-dropdown .dropdown-item { color:#e2e8f0; }
+        body.dark-mode .notif-dropdown .dropdown-item:hover { background:rgba(0,180,216,0.08); }
+        body.dark-mode .notif-dropdown .border-bottom { border-color:rgba(148,163,184,0.10) !important; }
+
         /* ── Main Content ────────────────────────────────── */
         .main-content {
             padding: 28px;
@@ -344,7 +360,9 @@
 
                     <div class="nav-title">Gestión</div>
                     <a href="{{ route('leads.index') }}" class="nav-link"><i class="fas fa-users"></i> Leads/Clientes</a>
+                    <a href="{{ route('leads.kanban') }}" class="nav-link"><i class="fas fa-columns"></i> Pipeline Kanban</a>
                     <a href="{{ route('viajes.index') }}" class="nav-link"><i class="fas fa-plane"></i> Viajes</a>
+                    <a href="{{ route('viajes.calendar') }}" class="nav-link"><i class="fas fa-calendar-alt"></i> Calendario</a>
                     <a href="{{ route('pagos.index') }}" class="nav-link"><i class="fas fa-money-bill"></i> Pagos</a>
                     <a href="{{ route('documentos.index') }}" class="nav-link"><i class="fas fa-file-alt"></i> Documentos</a>
 
@@ -375,6 +393,39 @@
                         </span>
                         @auth
                             <div class="d-flex align-items-center ms-auto gap-2">
+                                <!-- Notifications Bell -->
+                                <div class="dropdown" id="notifDropdown">
+                                    <button class="dark-mode-toggle position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width:42px;justify-content:center;" id="notifBell">
+                                        <i class="fas fa-bell"></i>
+                                        @if (Auth::user()->unreadNotifications->count() > 0)
+                                            <span class="notif-badge">{{ Auth::user()->unreadNotifications->count() }}</span>
+                                        @endif
+                                    </button>
+                                    <div class="dropdown-menu dropdown-menu-end notif-dropdown p-0 shadow">
+                                        <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom" style="border-color:rgba(0,180,216,0.10);">
+                                            <strong style="font-size:0.82rem;">Notificaciones</strong>
+                                            <a href="{{ route('notifications.index') }}" style="font-size:0.75rem;color:var(--ocean-accent);text-decoration:none;">Ver todas</a>
+                                        </div>
+                                        @php $recentNotifs = Auth::user()->notifications()->orderByDesc('created_at')->take(5)->get(); @endphp
+                                        @forelse ($recentNotifs as $n)
+                                            @php
+                                                $d = $n->data;
+                                                $icon = match($d['tipo'] ?? '') { 'pago_atrasado' => 'fa-hourglass-end text-danger', 'documento_faltante' => 'fa-file-excel text-warning', 'lead_estado_cambiado' => 'fa-exchange-alt text-info', default => 'fa-circle' };
+                                                $text = $d['lead_nombre'] ?? 'Notificación';
+                                            @endphp
+                                            <a href="{{ $d['url'] ?? '#' }}" class="dropdown-item {{ $n->read_at ? '' : 'unread' }}" style="font-size:0.82rem;">
+                                                <i class="fas {{ $icon }} me-2"></i>
+                                                {{ Str::limit($text, 35) }}
+                                                <small class="d-block text-muted" style="font-size:0.7rem;">{{ $n->created_at->diffForHumans() }}</small>
+                                            </a>
+                                        @empty
+                                            <div class="text-center py-3" style="font-size:0.8rem;color:#94a3b8;">
+                                                <i class="fas fa-check-circle me-1"></i> Sin notificaciones
+                                            </div>
+                                        @endforelse
+                                    </div>
+                                </div>
+
                                 <span class="navbar-text">
                                     Bienvenido, {{ Auth::user()->name }}
                                 </span>
