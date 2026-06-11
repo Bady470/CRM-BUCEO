@@ -1,35 +1,255 @@
-/* Styles for Viajes views */
-:root{
-	--accent:#00b4d8;
-	--muted:#6c7a86;
-	--surface:#ffffff;
-	--surface-soft:#f8f9fa;
-}
-.viajes-page {
-    padding-bottom: 20px;
-}
-.viajes-page-header { margin-bottom: 1rem; }
-.viajes-page-header h4, .viajes-page-header h2 { color: var(--accent); }
-.viajes-form-enhanced .form-label { font-weight:600; color:#21313a; }
-.viajes-form-enhanced .form-control, .viajes-form-enhanced .form-select { border-radius: 0.85rem; border: 1px solid #d8dee5; }
-.viajes-form-enhanced .form-control:focus, .viajes-form-enhanced .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 0.15rem rgba(0, 180, 216, 0.15); }
-.viajes-form-enhanced .form-control-lg { border-radius:8px; }
-.viajes-form-enhanced .form-control[readonly] { background-color: #f4f7fb; opacity:1; }
-.viajes-form-enhanced .form-text { color: var(--muted); }
-.viajes-card.shadow-sm { border-radius:12px; }
-.viajes-card.border-0 { background: var(--surface); }
-.viajes-card .card-body { background: transparent; }
-.viajes-sidebar-card { background: var(--surface-soft); border-radius:8px; }
-.viajes-sidebar-card ul { margin:0; padding-left:1rem; color:var(--muted); }
-.viajes-sidebar-card .form-label { font-size: 0.95rem; }
-.viajes-sidebar-card { border: 1px solid rgba(0,0,0,.06); }
-..viajes-page .btn-outline-secondary, .viajes-page .btn-primary { border-radius:8px; }
-
-/* Responsive tweaks */
-@media (max-width:768px){
-	.viajes-page .viajes-form-enhanced { padding: 0; }
-	.viajes-page aside.col-12.col-md-4 { margin-top: 1rem; }
+:root {
+    --ocean-deep: #0c1e3a;
+    --ocean-accent: #00b4d8;
+    --ocean-bg-card: #f8fbff;
 }
 
-.cupos-pill { font-weight: 600; }
-.viajes-page .viajes-card .card-header h5 { font-weight: 700; }
+.viajes-header {
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid rgba(0,180,216,0.12);
+    margin-bottom: 1.75rem;
+    position: relative;
+}
+.viajes-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg,var(--ocean-accent),transparent);
+}
+.viajes-header h2 { font-size:1.6rem; font-weight:700; color:var(--ocean-deep); margin:0; }
+.viajes-header h2 i { color:var(--ocean-accent); }
+
+.viajes-card {
+    background:var(--ocean-bg-card);
+    border:1px solid rgba(0,180,216,0.10);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,180,216,0.06);
+}
+.viajes-card .card-body { padding:0; }
+
+.viajes-table {
+    width:100%; border-collapse:collapse; font-size:0.88rem; background:transparent;
+}
+.viajes-table thead th {
+    padding:0.9rem 1.1rem; font-size:0.72rem; text-transform:uppercase;
+    letter-spacing:0.1em; color:#3a5a7a;
+    border-bottom:1px solid rgba(0,180,216,0.12);
+    background:rgba(0,180,216,0.04); font-weight:700;
+}
+.viajes-table tbody tr {
+    border-bottom:1px solid rgba(0,180,216,0.06);
+    transition:all 0.25s ease;
+    animation:rowFadeIn 0.4s ease forwards; opacity:0;
+}
+.viajes-table tbody tr:last-child { border-bottom:none; }
+.viajes-table tbody tr:hover { background:rgba(0,180,216,0.04); }
+.viajes-table td {
+    padding:0.85rem 1.1rem; color:#1f2937; vertical-align:middle;
+}
+.viajes-table td .dest-name { font-weight:600; color:var(--ocean-deep); }
+.viajes-table td .dest-name i { color:var(--ocean-accent); font-size:0.75rem; }
+
+@keyframes rowFadeIn {
+    from{opacity:0;transform:translateX(-8px)}
+    to{opacity:1;transform:translateX(0)}
+}
+.viajes-table tbody tr:nth-child(1) { animation-delay:0.05s; }
+.viajes-table tbody tr:nth-child(2) { animation-delay:0.10s; }
+.viajes-table tbody tr:nth-child(3) { animation-delay:0.15s; }
+.viajes-table tbody tr:nth-child(4) { animation-delay:0.20s; }
+.viajes-table tbody tr:nth-child(5) { animation-delay:0.25s; }
+.viajes-table tbody tr:nth-child(6) { animation-delay:0.30s; }
+.viajes-table tbody tr:nth-child(7) { animation-delay:0.35s; }
+.viajes-table tbody tr:nth-child(8) { animation-delay:0.40s; }
+
+.btn-ocean-sm {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:32px; height:32px; border-radius:10px;
+    border:1px solid rgba(0,180,216,0.15);
+    background:rgba(0,180,216,0.05); color:#0ea5e9;
+    text-decoration:none; transition:all 0.2s ease; font-size:0.78rem;
+}
+.btn-ocean-sm:hover {
+    background:rgba(0,180,216,0.12); color:#0284c7; transform:translateY(-1px);
+}
+.btn-ocean-sm-warning {
+    border-color:rgba(245,158,11,0.25); color:#d97706; background:rgba(245,158,11,0.06);
+}
+.btn-ocean-sm-warning:hover {
+    background:rgba(245,158,11,0.14); color:#b45309;
+}
+.btn-ocean-sm-danger {
+    border-color:rgba(239,68,68,0.20); color:#dc2626; background:rgba(239,68,68,0.05);
+}
+.btn-ocean-sm-danger:hover {
+    background:rgba(239,68,68,0.12); color:#b91c1c;
+}
+
+.viajes-form-card {
+    background:var(--ocean-bg-card);
+    border:1px solid rgba(0,180,216,0.10);
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,180,216,0.06);
+}
+.viajes-form-card .card-body { padding:1.75rem; }
+.viajes-form-card .form-label {
+    font-size:0.82rem; font-weight:600; color:#2c4a6a;
+    text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.4rem;
+}
+.viajes-form-card .form-control,
+.viajes-form-card .form-select {
+    border:1px solid rgba(0,180,216,0.16); border-radius:12px;
+    padding:0.65rem 0.9rem; font-size:0.92rem; color:#1f2937;
+    background:#fff; transition:all 0.2s ease;
+}
+.viajes-form-card .form-control:focus,
+.viajes-form-card .form-select:focus {
+    border-color:var(--ocean-accent);
+    box-shadow:0 0 0 3px rgba(0,180,216,0.10),0 4px 12px rgba(0,0,0,0.04);
+    outline:none;
+}
+.viajes-form-card .form-control::placeholder { color:rgba(148,163,184,0.5); }
+.viajes-form-card .form-control[readonly] { background:#f4f7fb; opacity:1; }
+.viajes-form-card .form-text { color:#5a7d9a; font-size:0.78rem; }
+.viajes-form-card .input-group-icon { position:relative; }
+.viajes-form-card .input-group-icon i {
+    position:absolute; left:0.9rem; top:2.15rem;
+    color:rgba(0,180,216,0.35); font-size:0.9rem;
+    transition:color 0.2s ease; pointer-events:none;
+}
+.viajes-form-card .input-group-icon .form-control,
+.viajes-form-card .input-group-icon .form-select { padding-left:2.3rem; }
+.viajes-form-card .input-group-icon:focus-within i { color:var(--ocean-accent); }
+.viajes-form-card textarea.form-control { border-radius:12px; }
+
+.viajes-sidebar-card {
+    background:rgba(0,180,216,0.04);
+    border:1px solid rgba(0,180,216,0.10);
+    border-radius:14px; padding:1.25rem;
+}
+.viajes-sidebar-card h6 {
+    font-size:0.78rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--ocean-deep); margin-bottom:0.75rem;
+}
+.viajes-sidebar-card ul { margin:0; padding-left:1.1rem; color:#4a6a8a; font-size:0.85rem; }
+.viajes-sidebar-card ul li { margin-bottom:0.4rem; }
+.viajes-sidebar-card hr { border-color:rgba(0,180,216,0.10); margin:1rem 0; }
+
+.viajes-detail-card {
+    background:var(--ocean-bg-card);
+    border:1px solid rgba(0,180,216,0.10);
+    border-radius:16px;
+    box-shadow:0 4px 16px rgba(0,180,216,0.05);
+    overflow:hidden; height:100%;
+    transition:box-shadow 0.25s ease,border-color 0.25s ease;
+    animation:cardPop 0.4s ease forwards; opacity:0;
+}
+.viajes-detail-card:nth-child(1) { animation-delay:0.1s; }
+.viajes-detail-card:nth-child(2) { animation-delay:0.2s; }
+.viajes-detail-card:hover {
+    box-shadow:0 8px 28px rgba(0,180,216,0.10);
+    border-color:rgba(0,180,216,0.18);
+}
+@keyframes cardPop {
+    from{opacity:0;transform:scale(0.96) translateY(12px)}
+    to{opacity:1;transform:scale(1) translateY(0)}
+}
+.viajes-detail-card .card-header {
+    padding:0.9rem 1.25rem;
+    background:rgba(0,180,216,0.04);
+    border-bottom:1px solid rgba(0,180,216,0.10);
+}
+.viajes-detail-card .card-header h5 {
+    font-size:0.82rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--ocean-deep); margin:0;
+}
+.viajes-detail-card .card-header h5 i { color:var(--ocean-accent); margin-right:0.4rem; }
+.viajes-detail-card .card-body { padding:1.25rem; }
+.viajes-detail-card .card-body p { margin-bottom:0.6rem; font-size:0.9rem; color:#1f2937; }
+.viajes-detail-card .card-body p strong { color:#2c4a6a; }
+.viajes-detail-card .card-body .table-pagos {
+    font-size:0.85rem; margin:0;
+}
+.viajes-detail-card .card-body .table-pagos th {
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em;
+    color:#3a5a7a; border-bottom:1px solid rgba(0,180,216,0.10);
+    padding:0.6rem 0.5rem; background:transparent; font-weight:700;
+}
+.viajes-detail-card .card-body .table-pagos td {
+    padding:0.6rem 0.5rem; color:#1f2937;
+    border-bottom:1px solid rgba(0,180,216,0.05); vertical-align:middle;
+}
+.viajes-detail-card .card-body .table-participantes {
+    font-size:0.85rem; margin:0;
+}
+.viajes-detail-card .card-body .table-participantes th {
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em;
+    color:#3a5a7a; border-bottom:1px solid rgba(0,180,216,0.10);
+    padding:0.6rem 0.5rem; background:transparent; font-weight:700;
+}
+.viajes-detail-card .card-body .table-participantes td {
+    padding:0.6rem 0.5rem; color:#1f2937;
+    border-bottom:1px solid rgba(0,180,216,0.05); vertical-align:middle;
+}
+
+.viajes-pagination { padding:1rem 1.25rem; border-top:1px solid rgba(0,180,216,0.08); }
+
+body.dark-mode .viajes-header h2 { color:#f8fafc; }
+body.dark-mode .viajes-header { border-bottom-color:rgba(0,180,216,0.14); }
+body.dark-mode .viajes-card {
+    background:#111827; border-color:rgba(148,163,184,0.16);
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+body.dark-mode .viajes-table thead th {
+    background:rgba(15,23,42,0.9); color:#cbd5e1;
+    border-bottom-color:rgba(148,163,184,0.12);
+}
+body.dark-mode .viajes-table tbody tr { border-bottom-color:rgba(148,163,184,0.08); }
+body.dark-mode .viajes-table tbody tr:hover { background:rgba(0,180,216,0.08); }
+body.dark-mode .viajes-table td { color:#e2e8f0; }
+body.dark-mode .viajes-table td .dest-name { color:#e2e8f0; }
+body.dark-mode .viajes-form-card {
+    background:#111827; border-color:rgba(148,163,184,0.16);
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+body.dark-mode .viajes-form-card .form-label { color:#94a3b8; }
+body.dark-mode .viajes-form-card .form-control,
+body.dark-mode .viajes-form-card .form-select {
+    background:rgba(15,23,42,0.8); border-color:rgba(148,163,184,0.18); color:#e2e8f0;
+}
+body.dark-mode .viajes-form-card .form-control:focus,
+body.dark-mode .viajes-form-card .form-select:focus {
+    border-color:var(--ocean-accent); box-shadow:0 0 0 3px rgba(0,180,216,0.12);
+}
+body.dark-mode .viajes-form-card .input-group-icon i { color:rgba(148,163,184,0.35); }
+body.dark-mode .viajes-form-card .input-group-icon:focus-within i { color:var(--ocean-accent); }
+body.dark-mode .viajes-sidebar-card {
+    background:rgba(15,23,42,0.8); border-color:rgba(148,163,184,0.12);
+}
+body.dark-mode .viajes-sidebar-card h6 { color:#cbd5e1; }
+body.dark-mode .viajes-sidebar-card ul { color:#94a3b8; }
+body.dark-mode .viajes-sidebar-card hr { border-color:rgba(148,163,184,0.10); }
+body.dark-mode .viajes-detail-card {
+    background:#111827; border-color:rgba(148,163,184,0.16);
+    box-shadow:0 4px 16px rgba(0,0,0,0.2);
+}
+body.dark-mode .viajes-detail-card:hover { border-color:rgba(148,163,184,0.25); }
+body.dark-mode .viajes-detail-card .card-header {
+    background:rgba(15,23,42,0.9); border-bottom-color:rgba(148,163,184,0.12);
+}
+body.dark-mode .viajes-detail-card .card-header h5 { color:#e2e8f0; }
+body.dark-mode .viajes-detail-card .card-body p { color:#e2e8f0; }
+body.dark-mode .viajes-detail-card .card-body p strong { color:#94a3b8; }
+body.dark-mode .viajes-detail-card .card-body .table-pagos th,
+body.dark-mode .viajes-detail-card .card-body .table-participantes th {
+    color:#cbd5e1; border-bottom-color:rgba(148,163,184,0.12);
+}
+body.dark-mode .viajes-detail-card .card-body .table-pagos td,
+body.dark-mode .viajes-detail-card .card-body .table-participantes td {
+    color:#e2e8f0; border-bottom-color:rgba(148,163,184,0.06);
+}
+body.dark-mode .viajes-pagination { border-top-color:rgba(148,163,184,0.08); }
